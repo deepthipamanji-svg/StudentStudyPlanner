@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin: 7px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .help {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .errorlist {
+            color: red;
+            font-size: 13px;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration</h2>
+    <p style="text-align:center;">Create your account</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Choose Username"
+            required
+            value="{{ form.username.value|default:'' }}"
+        >
+
+        {% if form.username.errors %}
+            <p class="errorlist">{{ form.username.errors }}</p>
+        {% endif %}
+
+        <p class="help">
+            Username must be unique.
+        </p>
+
+        <input
+            type="password"
+            name="password1"
+            placeholder="Create Password"
+            required
+        >
+
+        {% if form.password1.errors %}
+            <p class="errorlist">{{ form.password1.errors }}</p>
+        {% endif %}
+
+        <input
+            type="password"
+            name="password2"
+            placeholder="Confirm Password"
+            required
+        >
+
+        {% if form.password2.errors %}
+            <p class="errorlist">{{ form.password2.errors }}</p>
+        {% endif %}
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <div class="bottom">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </div>
+
+</div>
+
+</body>
+</html>

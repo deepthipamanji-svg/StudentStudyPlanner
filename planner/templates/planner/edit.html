@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Assignment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Assignment</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Assignment Title</label>
+
+        <input
+            type="text"
+            name="title"
+            value="{{ assignment.title }}"
+            required
+        >
+
+        <label>Subject</label>
+
+        <input
+            type="text"
+            name="subject"
+            value="{{ assignment.subject }}"
+            required
+        >
+
+        <label>Due Date</label>
+
+        <input
+            type="date"
+            name="due_date"
+            value="{{ assignment.due_date|date:'Y-m-d' }}"
+            required
+        >
+
+        <label>Priority</label>
+
+        <select name="priority" required>
+
+            <option value="High"
+                {% if assignment.priority == 'High' %}selected{% endif %}>
+                High Priority
+            </option>
+
+            <option value="Medium"
+                {% if assignment.priority == 'Medium' %}selected{% endif %}>
+                Medium Priority
+            </option>
+
+            <option value="Low"
+                {% if assignment.priority == 'Low' %}selected{% endif %}>
+                Low Priority
+            </option>
+
+        </select>
+
+        <button type="submit">Update Assignment</button>
+
+    </form>
+
+    <a href="{% url 'home' %}" class="back">Back to Home</a>
+
+</div>
+
+</body>
+</html>
