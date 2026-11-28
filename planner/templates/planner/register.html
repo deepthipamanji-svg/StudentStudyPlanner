@@ -70,7 +70,6 @@
 </head>
 
 <body>
-
 <div class="container">
 
     <h2>Student Registration</h2>
@@ -91,9 +90,19 @@
             <p class="errorlist">{{ form.username.errors }}</p>
         {% endif %}
 
-        <p class="help">
-            Username must be unique.
-        </p>
+        <p class="help">Username must be unique.</p>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter Email"
+            required
+            value="{{ form.email.value|default:'' }}"
+        >
+
+        {% if form.email.errors %}
+            <p class="errorlist">{{ form.email.errors }}</p>
+        {% endif %}
 
         <input
             type="password"
@@ -117,6 +126,10 @@
             <p class="errorlist">{{ form.password2.errors }}</p>
         {% endif %}
 
+        {% if form.non_field_errors %}
+            <p class="errorlist">{{ form.non_field_errors }}</p>
+        {% endif %}
+
         <button type="submit">Create Account</button>
     </form>
 
@@ -126,6 +139,5 @@
     </div>
 
 </div>
-
 </body>
 </html>
