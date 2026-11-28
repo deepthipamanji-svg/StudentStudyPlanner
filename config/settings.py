@@ -8,9 +8,19 @@ SECRET_KEY = os.environ.get(
     'django-insecure-local-development-only-key'
 )
 
-DEBUG = True
+DEBUG = os.environ.get('VERCEL') != '1'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'student-study-planner-zeta-three.vercel.app',
+    '.vercel.app',
+    'localhost',
+    '127.0.0.1',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://student-study-planner-zeta-three.vercel.app',
+    'https://*.vercel.app',
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
