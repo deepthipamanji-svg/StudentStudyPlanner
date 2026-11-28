@@ -1,32 +1,238 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Study Planner</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            overflow-x: hidden;
+        }
+
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            z-index: 0;
+        }
+
+        .circle.one {
+            width: 250px;
+            height: 250px;
+            top: -80px;
+            left: -60px;
+        }
+
+        .circle.two {
+            width: 300px;
+            height: 300px;
+            bottom: -120px;
+            right: -70px;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 38px;
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            margin: 0 auto 15px;
+        }
+
+        .brand {
+            color: #667eea;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #26335c;
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        form p {
+            margin-bottom: 18px;
+            color: #39446b;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce1f0;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        form input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.12);
+        }
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+            list-style: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+        }
+
+        .forgot {
+            margin-top: 22px;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .register {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 28px 22px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h2>Student Login</h2>
-    <p>Welcome back!</p>
+    <div class="circle one"></div>
+    <div class="circle two"></div>
 
-    <form method="POST">
-        {% csrf_token %}
+    <div class="login-container">
 
-        {{ form.as_p }}
+        <div class="logo">🎓</div>
 
-        <button type="submit">Login</button>
-    </form>
+        <div class="brand">STUDENT STUDY PLANNER</div>
 
-    <p>
-        <a href="{% url 'password_reset' %}">
-            Forgot Password?
-        </a>
-    </p>
+        <h2>Welcome Back!</h2>
 
-    <p>
-        Don't have an account?
-        <a href="{% url 'register' %}">Register</a>
-    </p>
+        <p class="subtitle">
+            Your learning journey starts here.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="login-btn">
+                Login →
+            </button>
+        </form>
+
+        <div class="forgot">
+            <a href="{% url 'password_reset' %}">
+                Forgot Password?
+            </a>
+        </div>
+
+        <div class="register">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register Now</a>
+        </div>
+
+        <div class="footer">
+            Plan • Study • Achieve ✨
+        </div>
+
+    </div>
 
 </body>
 </html>
